@@ -62,9 +62,11 @@ module.exports.renderEditForm = async(req, res) => {
                 return res.redirect("/listings");
             }
 
-            let OrignalImageUrl = listing.image?.url || listing.image;
-            OrignalImageUrl.replace("/upload", "/upload/w_250"); // Example transformation to get a smaller image   
-            res.render("listings/edit.ejs",{listing, OrignalImageUrl});
+            // Smaller copy of the current photo for the edit form preview.
+            // Cloudinary resizes on the fly when "/upload/w_250" is in the URL; other image URLs are used as they are.
+            let originalImageUrl = listing.image?.url || "";
+            originalImageUrl = originalImageUrl.replace("/upload", "/upload/w_250");
+            res.render("listings/edit.ejs", { listing, originalImageUrl });
     
     };
 

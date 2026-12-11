@@ -1,0 +1,210 @@
+/* ---------- Page layout ---------- */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif !important;
+}
+
+.container {
+    flex: 1;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+    /* min-height (not height) so the collapsed mobile menu can expand */
+    min-height: 5rem;
+    background-color: #fff;
+}
+
+.navbar-collapse {
+    background-color: #fff;
+}
+
+.fa-compass {
+    color: #fe424d;
+    font-size: 2rem;
+}
+
+.nav-link {
+    color: #222222 !important;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+    color: #fe424d !important;
+}
+
+/* ---------- Footer ---------- */
+.f-info {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: space-evenly;
+    gap: 0.5rem;
+    min-height: 8rem;
+    padding: 1rem 0;
+    text-align: center;
+    background-color: #ebebeb;
+}
+
+.f-info-links,
+.f-info-socials,
+.f-info-brand {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.f-info-links {
+    gap: 1rem;
+}
+
+.f-info-links a {
+    text-decoration: none;
+    color: #222222;
+}
+
+.f-info-links a:hover {
+    text-decoration: underline;
+}
+
+.f-info-socials i {
+    font-size: 1.2rem;
+    margin-right: 1rem;
+}
+
+/* ---------- Listing cards (index) ---------- */
+.listing-card {
+    border: none !important;
+    margin-bottom: 2rem;
+}
+
+.card-img-top {
+    border-radius: 1rem !important;
+    width: 100% !important;
+    object-fit: cover !important;
+}
+
+.card-body {
+    padding: 0 !important;
+}
+
+.listing-link {
+    text-decoration: none;
+}
+
+.card-img-overlay {
+    opacity: 0;
+}
+
+.card-img-overlay:hover {
+    opacity: 0.2;
+    background-color: white;
+}
+
+/* ---------- Buttons ---------- */
+.add-btn,
+.edit-btn {
+    background-color: #fe424d !important;
+    border: none !important;
+}
+
+.add-btn:hover,
+.edit-btn:hover {
+    background-color: #e0313c !important;
+}
+
+/* ---------- Forms ---------- */
+.form-control:focus,
+.form-check-input:focus {
+    border-color: #fe424d;
+    box-shadow: 0 0 0 0.2rem rgba(254, 66, 77, 0.25);
+}
+
+.btn:focus-visible {
+    box-shadow: 0 0 0 0.2rem rgba(254, 66, 77, 0.35);
+}
+
+/* Thumbnail of the chosen / current photo on the new and edit forms */
+.img-preview {
+    max-height: 250px;
+    max-width: 100%;
+    width: auto;
+    object-fit: cover;
+}
+
+/* ---------- Show page ---------- */
+.show-card {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.show-img {
+    max-height: 60vh;
+}
+
+.btns {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.review-card .card-body {
+    padding: 1rem !important;
+}
+
+/* Review form: stars start empty, and a rating must be picked before submitting */
+.starability-slot:not(:has(input:checked)) > label {
+    background-position: 0 0;
+}
+
+.was-validated .starability-slot:has(input:invalid) + .rating-feedback {
+    display: block;
+}
+
+#map {
+    height: 400px;
+    width: 100%;
+    border-radius: 10px;
+}
+
+/* ---------- Small screens (phones) ---------- */
+@media (max-width: 767.98px) {
+    .navbar-collapse {
+        padding: 0.5rem 0 1rem;
+    }
+
+    .navbar-nav .nav-link {
+        padding: 0.5rem 0;
+    }
+
+    /* Category row on the listings page: one scrollable line instead of four wrapped rows */
+    body #filters {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 0.5rem;
+    }
+
+    body #filters .filter {
+        flex: 0 0 auto;
+        margin-right: 1.25rem;
+        margin-top: 1rem;
+    }
+
+    body #filters .tax-toggle {
+        flex: 0 0 auto;
+        margin-left: 0.5rem;
+        margin-top: 1rem;
+        white-space: nowrap;
+    }
+
+    .show-img {
+        max-height: 45vh;
+    }
+
+    #map {
+        height: 300px;
+    }
+}
