@@ -93,11 +93,6 @@ The dates, owners and dependencies of each task are in section 4, Gantt Chart.
 
 ## 1.7 Team Roles and Contributions
 
-<!--
-TODO (each person writes their own paragraph in their own words, then deletes this comment).
-Be specific: name files, features and bugs you fixed. The grader compares this section with the git history.
--->
-
 ### Siddharth Patel: Backend
 
 **Role:** server-side logic, data management and deployment.
@@ -117,9 +112,18 @@ Be specific: name files, features and bugs you fixed. The grader compares this s
 
 ### Aaryan Desai: Frontend
 
-**Role:** user interface and client-side experience.
+**Role:** user interface, client-side behaviour and the design documents.
 
-**Contributions:** <!-- TODO Aaryan: e.g. EJS views and layouts (views/), Bootstrap/CSS styling (public/css/), client-side validation (public/js/script.js), map display (public/js/map.js), flash message display, UI fixes, activity diagrams, wireframes, Gantt chart, user guide and screenshots, demo video editing. -->
+**Contributions:**
+
+- **Page layout and shared parts:** built the base layout (`views/layouts/boilerplate.ejs`), the navbar, footer and flash-message partials (`views/includes/`) and the error page (`views/error.ejs`).
+- **Listing pages:** the all-listings page with the category icons and the "Display total after taxes" switch, the listing page with reviews and the map, and the create and edit forms (`views/listings/`).
+- **Sign up and login pages** (`views/Users/`).
+- **Styling:** the main stylesheet and the star-rating styles (`public/css/style.css`, `public/css/rating.css`), including the responsive layout for phones.
+- **Client-side validation:** Bootstrap form validation on every form, plus a file-type and size check and a photo preview on the new and edit forms (`public/js/script.js`).
+- **Map display:** the Mapbox GL JS map with a marker and popup on the listing page (`public/js/map.js`).
+- **Fixes after testing:** removed the unused search bar, renamed the "Airbnb your home" link to "List your home", fixed the login button text and the review delete button, and made the photo optional on the edit form with a smaller preview (including a small change to `renderEditForm` in `controllers/listings.js`).
+- **Documentation:** the activity diagrams, wireframes, Gantt chart, user guide and screenshots, and the README with the local setup steps.
 
 **Shared:** integration testing, debugging, the demo video narration, and reviewing each other's work.
 
