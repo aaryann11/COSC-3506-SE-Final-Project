@@ -1,11 +1,8 @@
 const Listing = require("../models/listiing.js");
-const mbxTiles = require("@mapbox/mapbox-sdk/services/geocoding");
-const mbxStyles = require("@mapbox/mapbox-sdk/services/styles");
 const mbxGeocoding = require("@mapbox/mapbox-sdk/services/geocoding");
-const { response } = require("express");
+const ExpressError = require("../utils/ExpressError.js");
 const mapboxToken = process.env.Mapbox_Token;
 const geocodingClient = mbxGeocoding({ accessToken: mapboxToken });
-const stylesService = mbxStyles({ accessToken: mapboxToken });
 
 
 
@@ -29,28 +26,35 @@ module.exports.showListing = async(req, res) => {
         if(!listing) {
             req.flash("error", "Cannot find that listing!");
             return res.redirect("/listings");
-            res.redirect("/listings");
         }
         res.render("listings/show.ejs",{listing});
     };
 
 // Create Route
 module.exports.createListing = async (req, res, next) => {
-       let response = await geocodingClient.forwardGeocode({
+       if (!req.file) {
+           throw new ExpressError(400, "A listing image is required.");
+       }
+
+       const response = await geocodingClient.forwardGeocode({
            query: req.body.listing.location,
             limit: 1
-    })
-     .send()
-           let imageUrl = req.file.path;
-           let imageFilename = req.file.filename;
-           
-            const newListing = new Listing(req.body.listing);
-            newListing.owner = req.user._id;
-            newListing.image = { url: imageUrl, filename: imageFilename };
-            newListing.geometry = response.body.features[0].geometry;
-            await newListing.save();
-            req.flash("success", "Successfully made a new listing!");
-             res.redirect("/listings");
+       }).send();
+
+       if (!response.body.features || response.body.features.length === 0) {
+           throw new ExpressError(400, "The listing location could not be found.");
+       }
+
+       const imageUrl = req.file.path;
+       const imageFilename = req.file.filename;
+
+       const newListing = new Listing(req.body.listing);
+       newListing.owner = req.user._id;
+       newListing.image = { url: imageUrl, filename: imageFilename };
+       newListing.geometry = response.body.features[0].geometry;
+       await newListing.save();
+       req.flash("success", "Successfully made a new listing!");
+       res.redirect("/listings");
            };
 
 // Edit Route
@@ -63,7 +67,7 @@ module.exports.renderEditForm = async(req, res) => {
             }
 
             let OrignalImageUrl = listing.image?.url || listing.image;
-            OrignalImageUrl.replace("/upload", "/upload/w_250"); // Example transformation to get a smaller image   
+            OrignalImageUrl = OrignalImageUrl.replace("/upload", "/upload/w_250");
             res.render("listings/edit.ejs",{listing, OrignalImageUrl});
     
     };
@@ -71,14 +75,37 @@ module.exports.renderEditForm = async(req, res) => {
 // Update Route
 module.exports.updateListing = async (req, res) => {
             let { id } = req.params;
-            let updatedListing = await Listing.findByIdAndUpdate(id, {...req.body.listing });
+            let updatedListing = await Listing.findById(id);
+            if (!updatedListing) {
+                req.flash("error", "Cannot find that listing!");
+                return res.redirect("/listings");
+            }
+
+            const locationChanged =
+                req.body.listing.location !== updatedListing.location;
+
+            updatedListing.set(req.body.listing);
+
+            if (locationChanged) {
+                const response = await geocodingClient.forwardGeocode({
+                    query: req.body.listing.location,
+                    limit: 1
+                }).send();
+
+                if (!response.body.features || response.body.features.length === 0) {
+                    throw new ExpressError(400, "The listing location could not be found.");
+                }
+
+                updatedListing.geometry = response.body.features[0].geometry;
+            }
 
             if (typeof req.file !== "undefined") {
-            let imageUrl = req.file.path;
-            let imageFilename = req.file.filename;
-            updatedListing.image = { url: imageUrl, filename: imageFilename };
-            await updatedListing.save();
+                let imageUrl = req.file.path;
+                let imageFilename = req.file.filename;
+                updatedListing.image = { url: imageUrl, filename: imageFilename };
             }
+
+            await updatedListing.save();
             req.flash("success", "Successfully updated listing!");
             res.redirect(`/listings/${id}`);
         };
@@ -87,8 +114,7 @@ module.exports.updateListing = async (req, res) => {
 // Delete Route
 module.exports.deleteListing = async (req, res) => {
             let { id } = req.params;
-          let deletedListing =  await Listing.findByIdAndDelete(id);
-          console.log(deletedListing);
+          await Listing.findByIdAndDelete(id);
           req.flash("success", "Successfully deleted listing!");
           res.redirect("/listings");
         };

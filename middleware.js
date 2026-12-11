@@ -9,7 +9,7 @@ module.exports.isLoggedIn = (req, res, next) => {
 
 if(!req.isAuthenticated()) {
           req.session.redirectUrl = req.originalUrl;
-            req.flash("error", "You must be signed in to create a listing!");
+            req.flash("error", "You must be signed in to do that!");
             return res.redirect("/login");
         }
         next();
@@ -25,7 +25,11 @@ module.exports.savedRedirectUrl = (req, res, next) => {
 module.exports.isOwner = async (req, res, next) => {
             let  { id }  = req.params;
             let listing = await Listing.findById(id);
-            if(!listing.owner.equals(res.locals.currentUser._id)) {
+            if(!listing) {
+                req.flash("error", "Cannot find that listing!");
+                return res.redirect("/listings");
+            }
+            if(!listing.owner || !listing.owner.equals(res.locals.currentUser._id)) {
                 req.flash("error", "You don't have permission to edit this listing!");
                 return res.redirect(`/listings/${id}`);
             }
@@ -60,7 +64,11 @@ module.exports.validateReview = (req, res, next) => {
  module.exports.isReviewAuthor = async (req, res, next) => {
     let { id, reviewId } = req.params;
     let review = await Review.findById(reviewId);
-    if(!review.author.equals(res.locals.currentUser._id)) {
+    if(!review) {
+        req.flash("error", "Cannot find that review!");
+        return res.redirect(`/listings/${id}`);
+    }
+    if(!review.author || !review.author.equals(res.locals.currentUser._id)) {
         req.flash("error", "You don't have permission to delete this review!");
         return res.redirect(`/listings/${id}`);
     }

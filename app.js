@@ -94,18 +94,8 @@ app.use((req, res, next) => {
     res.locals.success = req.flash("success");
     res.locals.error = req.flash("error");
     res.locals.currentUser = req.user;
-    console.log(res.locals);
 
     next();
-});
-
-app.get("/fakeUser", async (req, res) => {
-    let user = new User({
-        email: "student@gmail.com",
-        username: "student"
-    });
-    let newUser = await User.register(user, "chicken");
-    res.send(newUser);
 });
 
 
