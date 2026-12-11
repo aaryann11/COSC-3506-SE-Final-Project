@@ -4,7 +4,7 @@ The schedule runs from **Wednesday 25 November 2026** to the submission deadline
 
 ![Gantt chart](diagrams/gantt.png)
 
-*The chart is laid out like a project-management Gantt view: a task table (ID, resource, duration, start, finish, predecessors) next to the timeline. Bars are coloured by owner: blue = Aaryan, orange = Siddharth, green = both of us. Black summary bars show the span of each iteration, black diamonds are milestones, arrows are finish-to-start dependencies and shaded columns are weekends. Vector version: [diagrams/gantt.svg](diagrams/gantt.svg).*
+*The chart is laid out like a project-management Gantt view: a task table (ID, resource, duration, start, finish, predecessors) next to the timeline. Bars are coloured by owner: blue = Aaryan, orange = Siddharth, green = both of us. Black summary bars show the span of each iteration, black diamonds are milestones, arrows are finish-to-start dependencies and shaded columns are weekends. Vector version: [diagrams/gantt.svg](diagrams/gantt.svg). PlantUML source: `diagrams/gantt.puml`.*
 
 ## 4.1 Tasks, owners and dependencies
 

@@ -6,7 +6,7 @@ This guide explains how to use Wanderlust as a guest (browsing listings and writ
 
 > The app runs on Render's free plan, which puts it to sleep when nobody has used it for a while. If you see a dark "Application loading" screen, wait about a minute and the site will open.
 
-All screenshots in this guide were taken on the live site above. To run your own copy instead, follow the setup steps in the project [README](../README.md). The repository has a newer version of the pages, so a few labels are different there (for example **List your home** instead of **Airbnb your home**).
+All screenshots in this guide were taken on the live site above, and the labels in this guide (for example **Airbnb your home**, **Add** and **Edit button**) are the ones the live site shows. An updated version of the pages, which is not yet deployed, renames some of them (for example **List your home**) and fixes several of the limitations listed in 7.11. To run your own copy, follow the setup steps in [6, Development Codebase](06-codebase.md).
 
 ## 7.1 What you can do
 
@@ -159,3 +159,17 @@ The site adjusts to small screens:
 | Cannot find that listing! | The listing was deleted or the link is wrong. | Go back to Explore. |
 | Page Not Found | The web address doesn't exist. | Use the menu to go back to the listings. |
 | An error page naming a field | The server rejected the data, for example a missing description or a negative price. | Go back, correct that field and send the form again. |
+
+## 7.11 Known limitations
+
+These apply to the live site as it is now:
+
+- **No search or filters.** The **Search destinations** box and the category icons (Trending, Rooms and so on) are shown but do nothing.
+- **No password reset.** There is no "forgot password" option, so keep a note of your password.
+- **Editing needs a photo every time.** To keep the same picture, choose the same file again.
+- **Changing the location doesn't move the map pin.** The pin is set only when the listing is created.
+- **No confirmation before deleting a listing.** **Delete** removes the listing and its reviews straight away.
+- **Reviews default to 1 star** if you don't click a star.
+- **One photo per listing**, in JPG or PNG format.
+- **The login button is labelled "Sign Up"** on the Sign In page, but it logs you in.
+- **Slow first load.** The free hosting plan puts the app to sleep when it isn't used, so the first visit can take about a minute.
