@@ -3,7 +3,7 @@
 **Project:** Wanderlust: A Full-Stack Property Rental Platform
 **Course:** COSC3506 Final Project
 **Team:** Aaryan Desai (5148990) · Siddharth Patel (5145783)
-**Repository:** https://github.com/Coscc3506finalproject/Major-project
+**Repository:** https://github.com/aaryann11/COSC-3506-SE-Final-Project
 **Live application:** https://major-project-lty1.onrender.com
 **Submission date:** 12 December 2026
 

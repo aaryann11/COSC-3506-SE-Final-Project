@@ -1,12 +1,11 @@
 # 6. Development Codebase
 
-**Public repository:** https://github.com/Coscc3506finalproject/Major-project
+**Public repository:** https://github.com/aaryann11/COSC-3506-SE-Final-Project
 **Live application:** https://major-project-lty1.onrender.com
-**Final release tag:** <!-- TODO: no release tag exists yet. Create one (e.g. `v1.0`) when the final code is in, and put its name here. -->
 
 ## Version Control
 
-The project is stored in a Git repository on GitHub. The repository contains both the application code and the project documentation described in this report.
+The project is stored in a Git repository on GitHub. The repository contains both the application code and the project documentation described in this report. Our proposal named the shared `Coscc3506finalproject` GitHub account; the final code, with both team members' commits, is in this repository.
 
 ## Project Structure
 
@@ -37,8 +36,8 @@ The project is stored in a Git repository on GitHub. The repository contains bot
 **Prerequisites:** Node.js 22, a MongoDB Atlas cluster (or local MongoDB), a Cloudinary account, and a Mapbox access token.
 
 ```bash
-git clone https://github.com/Coscc3506finalproject/Major-project.git
-cd Major-project
+git clone https://github.com/aaryann11/COSC-3506-SE-Final-Project.git
+cd COSC-3506-SE-Final-Project
 npm install
 cp .env.example .env        # then fill in your own keys
 node app.js                 # http://localhost:8080
@@ -50,4 +49,4 @@ Environment variables (see `.env.example`): `ATLASDB_URL`, `SECRET`, `CLOUD_NAME
 
 The application is deployed on **Render** as a Node web service. The entry point is `app.js`; `package.json` has no `start` script, so the Render start command runs `node app.js`. Node 22 is pinned in `package.json` "engines", at https://major-project-lty1.onrender.com. The environment variables listed above are set in the Render dashboard, and the database runs on **MongoDB Atlas**. Render's free plan puts the app to sleep when it is idle, so the first request after a while can take about a minute.
 
-The live site currently matches the application code in this repository. It does not yet include the updated frontend described in sections 2.5 and 3.6 (for example, it still shows "Airbnb your home" and the unused search box).
+The live site runs an earlier version of the code in this repository. It does not yet include the updated frontend described in sections 2.5 and 3.6 (for example, it still shows "Airbnb your home" and the unused search box).

@@ -7,7 +7,7 @@
 **Date:** 12 December 2026
 
 **Demonstration video (Google Drive):** <!-- TODO: link -->
-**Public code repository (GitHub):** https://github.com/Coscc3506finalproject/Major-project
+**Public code repository (GitHub):** https://github.com/aaryann11/COSC-3506-SE-Final-Project
 **Live application:** https://major-project-lty1.onrender.com
 
 ---
